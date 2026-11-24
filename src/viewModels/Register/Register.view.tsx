@@ -1,5 +1,5 @@
 import { FC, useState } from "react";
-import { Text, TouchableOpacity, ScrollView, View } from "react-native"
+import { Text, TouchableOpacity, ScrollView, View, Image } from "react-native"
 import { useRegisterViewModel } from "./useRegister.viewModel";
 import { AppInputController } from "../../shared/components/AppInputController";
 import { AuthFormHeader } from "../../shared/components/AuthFormHeader";
@@ -12,7 +12,8 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
     control,
     onSubmit,
     errors,
-    handleSelectAvatar
+    handleSelectAvatar,
+    avatarUri
 }) => {
 
     const [email, setEmail] = useState('')
@@ -25,8 +26,20 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
                     subtitle="Informe seus dados pessoais e de acesso."  
                 />
 
-                <TouchableOpacity onPress={handleSelectAvatar}>
-                    <Ionicons name="cloud-upload-outline" size={32} color="black" />
+                <TouchableOpacity 
+                    onPress={handleSelectAvatar} 
+                    className="w-[120px] h-[120px] rounded-[12px] bg-shape items-center justify-center self-center mb-8"
+                >
+                    {
+                        avatarUri ? (
+                            <Image 
+                                source={{uri: avatarUri}} 
+                                className="w-full h-full rounded-[12px]"
+                                resizeMode="cover" />
+                        ) : (
+                            <Ionicons name="cloud-upload-outline" size={32} color="black" />
+                        )
+                    }
                 </TouchableOpacity>
 
                 <AppInputController

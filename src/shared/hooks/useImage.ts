@@ -2,11 +2,26 @@ import { useCamera } from "./useCamera";
 import { useGallery } from "./useGallery";
 import { useAppModals } from "./useAppModals";
 import { ImagePickerOptions } from "expo-image-picker";
+import { useModalStore } from "../store/modal-store";
 
-export const useImage = (pickerOptions: ImagePickerOptions) => {
+export interface UseImageParams extends ImagePickerOptions {
+    callback: (uri: string | null) => void
+}
+
+export const useImage = ({
+    callback,
+    ...pickerOptions
+}: UseImageParams) => {
 
     const {openCamera, isLoading: cameraIsLoading} = useCamera(pickerOptions);
     const {openGallery, isLoading: galleryIsLoading} = useGallery(pickerOptions);
+
+    const {close} = useModalStore();
+
+    const handleCallback = (uri: string | null) => {
+        close();
+        callback(uri);
+    }
 
     const modals = useAppModals();
     const handleSelectImage = () => {
@@ -20,14 +35,17 @@ export const useImage = (pickerOptions: ImagePickerOptions) => {
                     variant: 'primary',
                     onPress: async () => {
                         const imageUri = await openGallery();
-                        console.log(imageUri);
+                        handleCallback(imageUri);
                     },
                 },
                 {
                     test: 'Camera',
                     icon: 'camera',
                     variant: 'primary',
-                    onPress: openCamera,
+                    onPress: async () => {
+                        const imageUri = await openCamera();
+                        handleCallback(imageUri);
+                    },
                 }
             ]
         })

@@ -2,6 +2,7 @@ import { ImagePickerOptions } from "expo-image-picker"
 import { useCallback, useState } from "react";
 import * as ImagePicker from "expo-image-picker";
 import { Toast } from "toastify-react-native";
+import { Alert, Linking } from "react-native";
 
 export const useGallery = (pickerOptions:ImagePickerOptions) => {
 
@@ -14,7 +15,21 @@ export const useGallery = (pickerOptions:ImagePickerOptions) => {
             const currentStatus = status === "granted"; 
 
             if(!currentStatus) {
-                Toast.error("É necessário permitir o acesso à galeria", "top");
+                Alert.alert(
+                    "Permissão negada",
+                    "É necessário permitir o acesso à galeria",
+                    [
+                        {
+                            text: "Cancelar",
+                            style: "cancel"
+                        },
+                        {
+                            text: "Abrir Configurações",
+                            onPress: () => Linking.openSettings(),
+                            style: "default"
+                        }
+                    ]
+                )
             };
 
             return currentStatus;

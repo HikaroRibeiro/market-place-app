@@ -7,11 +7,19 @@ import { useAppModals } from "../../shared/hooks/useAppModals";
 import { useCamera } from "../../shared/hooks/useCamera";
 import { useGallery } from "../../shared/hooks/useGallery";
 import { useImage } from "../../shared/hooks/useImage";
+import { useState } from "react";
+import { CameraType } from "expo-image-picker";
 
 export const useRegisterViewModel = () => {
     const userRegisterMutation = useRegisterMutation();
     const {setSession, user} = useUserStore();
-    const {handleSelectImage} = useImage({});
+
+    const [avatarUri, setAvatarUri] = useState<string | null>(null);
+
+    const {handleSelectImage} = useImage({
+        callback: setAvatarUri,
+        cameraType: CameraType.front
+    });
 
     const handleSelectAvatar = async () => {
         await handleSelectImage()
@@ -44,6 +52,7 @@ export const useRegisterViewModel = () => {
         control,
         onSubmit,
         errors,
-        handleSelectAvatar
+        handleSelectAvatar,
+        avatarUri
     }
 }
