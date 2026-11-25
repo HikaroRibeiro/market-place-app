@@ -24,6 +24,7 @@ export interface UserStore {
     setSession: (sessionData: SetSessionParms) => void;
     logout: () => void;
     updateTokens: (updateTokensData: UpdateTokensParms) => void;
+    updateUser: (updatedUserData: Partial<UserInterface>) => void;
 }
 
 export const useUserStore = create<UserStore>()(
@@ -41,6 +42,11 @@ export const useUserStore = create<UserStore>()(
                 }),
             setSession: (sessionData) => set({ ...sessionData}),
             updateTokens: (updateTokensData) => set({ ...updateTokensData}),
+
+            updateUser: (updatedUserData) => 
+                set((state) => ({
+                    user: state.user ? {...state.user, ...updatedUserData} : null,
+                })),
         }), {
                 name: 'marketplace-auth',
                 storage: createJSONStorage(() => AsyncStorage),

@@ -9,10 +9,11 @@ import { useGallery } from "../../shared/hooks/useGallery";
 import { useImage } from "../../shared/hooks/useImage";
 import { useState } from "react";
 import { CameraType } from "expo-image-picker";
+import { useUploadAvatarMutation } from "../../shared/queries/auth/use-upload-avatar.mutation";
 
 export const useRegisterViewModel = () => {
-    const userRegisterMutation = useRegisterMutation();
-    const {setSession, user} = useUserStore();
+
+    const { updateUser } = useUserStore();
 
     const [avatarUri, setAvatarUri] = useState<string | null>(null);
 
@@ -36,17 +37,26 @@ export const useRegisterViewModel = () => {
         }
     })
 
+    const uploadAvatarMutation = useUploadAvatarMutation();
+
+    const userRegisterMutation = useRegisterMutation({
+        onSuccess: async () => {
+            if (avatarUri) {
+               const { url } = await uploadAvatarMutation.mutateAsync(avatarUri);
+               console.log(`url >>>: ${url}`);
+               updateUser({avatarUrl: url});
+
+            }
+        }
+    });
+
     const onSubmit = handleSubmit(async(userData) => {
         const {confirmPassword, ...registerData} = userData;
-        const mutationResponse = await userRegisterMutation.mutateAsync(registerData);
-        setSession({
-            user: mutationResponse.user,
-            token: mutationResponse.token,
-            refreshToken: mutationResponse.refreshToken
-        });
+        await userRegisterMutation.mutateAsync(registerData);
+
     })
 
-    console.log(user);
+    console.log(updateUser);
 
     return {
         control,
