@@ -102,7 +102,7 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
                     <Text className="text-base text-gray-300 mb-6">Ja possui uma conta?</Text>
                     <AppButton 
                         variant="outlined" 
-                        onPress={() => router.push("/login")}>
+                        onPress={() => router.push("/(public)/login")}>
                             Login
                     </AppButton>
                 </View>

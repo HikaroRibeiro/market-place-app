@@ -1,13 +1,11 @@
 import { router } from "expo-router";
-import { View, Text, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text } from "react-native";
 import { AuthFormHeader } from "../../shared/components/AuthFormHeader";
-import { AppInput } from "../../shared/components/AppInput";
 import { KeyboardContainer } from "../../shared/components/KeyboardContainer";
 import { FC } from "react";
 import { useLoginViewModel } from "./useLogin.viewModel";
 import { AppInputController } from "../../shared/components/AppInputController";
 import { AppButton } from "../../shared/components/AppButton";
-import App from "../../app";
 
 export const LoginView: FC<ReturnType<typeof useLoginViewModel>> = ({control, onSubmit}) => {
     return (
@@ -58,7 +56,7 @@ export const LoginView: FC<ReturnType<typeof useLoginViewModel>> = ({control, on
                     <AppButton 
                         variant="outlined" 
                         rightIcon="arrow-forward-outline" 
-                        onPress={() => router.push("/register")}
+                        onPress={() => router.push("(public)/register")}
                     >
                         Registro    
                     </AppButton>

@@ -1,19 +1,17 @@
 import { Redirect } from "expo-router";
+import { useUserStore } from "../shared/store/user-store";
 
 export default function App() {
 
-    const user = {
-        token: '1234',
-        name: 'Claude',
-    }
+    const { user, token } = useUserStore();
 
-    if (user) {
+    if (user && token) {
         return (
             <Redirect href="/(private)/home" />
         );
     }
 
     return (
-        <Redirect href="/login" />
+        <Redirect href="/(public)/login" />
     );
 }
