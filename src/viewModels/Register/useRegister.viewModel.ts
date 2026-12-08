@@ -3,9 +3,6 @@ import { RegisterFormData, registerScheme } from "./register.scheme"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { useRegisterMutation } from "../../shared/queries/auth/use-register.mutation";
 import { useUserStore } from "../../shared/store/user-store";
-import { useAppModals } from "../../shared/hooks/useAppModals";
-import { useCamera } from "../../shared/hooks/useCamera";
-import { useGallery } from "../../shared/hooks/useGallery";
 import { useImage } from "../../shared/hooks/useImage";
 import { useState } from "react";
 import { CameraType } from "expo-image-picker";
