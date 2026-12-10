@@ -24,7 +24,7 @@ export const HomeHeader = () => {
                 </View>
 
                 <View>
-                    <Text>
+                    <Text className="font-bold text-base">
                         Olá, {user?.name.split(" ")[0] || "Usuário"}
                     </Text>
                     <View className="flex-row items-center gap-2">
