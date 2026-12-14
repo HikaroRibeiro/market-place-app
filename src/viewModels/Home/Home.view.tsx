@@ -32,6 +32,26 @@ export const HomeView = () => {
             "createdAt": "string",
             "updatedAt": "string",
             "deletedAt": "string"
+        }, {
+            "id": 1,
+            "value": "string",
+            "name": "Produto 02",
+            "description": "string2",
+            "photo": "string",
+            "height": "string",
+            "width": "string",
+            "weight": "string",
+            "averageRating": 0,
+            "views": 0,
+            "ratingCount": 0,
+            "categoryId": 0,
+            "category": {
+                "id": 0,
+                "name": "string"
+            },
+            "createdAt": "string",
+            "updatedAt": "string",
+            "deletedAt": "string"
         }
     ]
 
