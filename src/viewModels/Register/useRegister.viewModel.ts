@@ -40,7 +40,6 @@ export const useRegisterViewModel = () => {
         onSuccess: async () => {
             if (avatarUri) {
                const { url } = await uploadAvatarMutation.mutateAsync(avatarUri);
-               console.log(`url >>>: ${url}`);
                updateUser({avatarUrl: url});
 
             }
@@ -52,8 +51,6 @@ export const useRegisterViewModel = () => {
         await userRegisterMutation.mutateAsync(registerData);
 
     })
-
-    console.log(updateUser);
 
     return {
         control,

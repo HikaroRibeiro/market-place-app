@@ -6,59 +6,20 @@ import { HomeHeader } from "./components/Header";
 import { SearchInput } from "./components/SearchInput";
 import { ProductInterface } from "../../shared/interfaces/product";
 import { ProductCard } from "./components/ProductCard";
+import { FC } from "react";
+import { useHomeViewModel } from "./useHome.viewModel";
 
-export const HomeView = () => {
+export const HomeView: FC<ReturnType<typeof useHomeViewModel>> = ({
+    products
+}) => {
 
     const {logout} = useUserStore();
 
-    const productsList: ProductInterface[] = [
-        {
-            "id": 0,
-            "value": "string",
-            "name": "Produto 01",
-            "description": "string",
-            "photo": "string",
-            "height": "string",
-            "width": "string",
-            "weight": "string",
-            "averageRating": 0,
-            "views": 0,
-            "ratingCount": 0,
-            "categoryId": 0,
-            "category": {
-                "id": 0,
-                "name": "string"
-            },
-            "createdAt": "string",
-            "updatedAt": "string",
-            "deletedAt": "string"
-        }, {
-            "id": 1,
-            "value": "string",
-            "name": "Produto 02",
-            "description": "string2",
-            "photo": "string",
-            "height": "string",
-            "width": "string",
-            "weight": "string",
-            "averageRating": 0,
-            "views": 0,
-            "ratingCount": 0,
-            "categoryId": 0,
-            "category": {
-                "id": 0,
-                "name": "string"
-            },
-            "createdAt": "string",
-            "updatedAt": "string",
-            "deletedAt": "string"
-        }
-    ]
 
     return(
         <SafeAreaView edges={["top"]} className="flex-1">
             <FlatList 
-                data={productsList} 
+                data={products} 
                 renderItem={({item}) => <ProductCard product={item} />}
                 keyExtractor={({id}) => `product-list-item-${id}`}
                 ListHeaderComponent={() => (
