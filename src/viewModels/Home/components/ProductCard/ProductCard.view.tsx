@@ -6,17 +6,11 @@ import { colors } from "../../../../styles/colors"
 
 export const ProductCardView: FC<ReturnType<typeof useProductCardViewModel>> = ({product}) => {
 
-    const LOCALHOST_REPLACE = "192.168.0.174"
-
-    function replaceLocalhost(url: string): string {
-        return url.replace(/\blocalhost\b/gi, LOCALHOST_REPLACE);
-    }
-
     return (
         <TouchableOpacity className="w-[48%] my-1 rounded-xl shadow-sm overflow-hidden h-[157px] p-[4px] bg-white mb-2">
             <View>
                 <Image 
-                    source={{uri: replaceLocalhost(product.photo)}} 
+                    source={{uri: product.photo}} 
                     className="w-full h-[96px] rounded-[6px]"
                     resizeMode="cover"
                     onError={(e) => console.log("ERRO DE IMAGEM:", e.nativeEvent.error)}

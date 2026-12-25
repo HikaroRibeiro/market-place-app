@@ -1,5 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
 import { getProducts } from "../../services/product.service"
+import { BuildImageUrl } from "../../helpers/buildImageUrl";
 
 export const useProductInfiniteQuery = () => {
 
@@ -33,9 +34,13 @@ export const useProductInfiniteQuery = () => {
         },
         initialPageParam: 1,
         queryKey: ['products'],
+        staleTime: 1000 * 60 * 1 // Tempo de validade do cache em milissegundos, definido para 1 minuto.
     })
 
-    const products = data?.pages.flatMap((page) => page.data)
+    const products = data?.pages.flatMap((page) => page.data).map((product) => ({
+        ...product,
+        photo: BuildImageUrl(product.photo),
+    }))
 
     return {
         products, 

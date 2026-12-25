@@ -1,3 +1,4 @@
+import { ProductInterface } from "../../shared/interfaces/product";
 import { useProductInfiniteQuery } from "../../shared/queries/product/use-product-infinite.query"
 
 export const useHomeViewModel = () => {
@@ -23,9 +24,14 @@ export const useHomeViewModel = () => {
         await refetch();
     }
 
+    const handleEndReached= () => {
+        handleLoadMore()
+    }
+
     return {
         handleLoadMore,
         handleRefresh,
-        products,
+        products: (products ?? []) as ProductInterface[],
+        handleEndReached,
     }
 }

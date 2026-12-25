@@ -10,7 +10,7 @@ const queryClient = new QueryClient();
 export default function RootLayout() {
 
     const {token, refreshToken} = useUserStore();
-    console.log(`token: ${token} \n refreshToken: ${refreshToken}`)
+    // console.log(`token: ${token} \n refreshToken: ${refreshToken}`)
 
     return (
         <QueryClientProvider client={queryClient}>
