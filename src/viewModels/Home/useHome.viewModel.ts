@@ -33,5 +33,9 @@ export const useHomeViewModel = () => {
         handleRefresh,
         products: (products ?? []) as ProductInterface[],
         handleEndReached,
+        isLoading,
+        hasNextPage,
+        isFetchingNextPage,
+        isRefetching
     }
 }

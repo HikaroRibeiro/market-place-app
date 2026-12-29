@@ -7,11 +7,11 @@ import { colors } from "../../../../styles/colors"
 export const ProductCardView: FC<ReturnType<typeof useProductCardViewModel>> = ({product}) => {
 
     return (
-        <TouchableOpacity className="w-[48%] my-1 rounded-xl shadow-sm overflow-hidden h-[157px] p-[4px] bg-white mb-2">
+        <TouchableOpacity className="w-[48%] my-1 rounded-xl shadow-sm overflow-hidden h-[170px] p-[4px] bg-white mb-2">
             <View>
                 <Image 
                     source={{uri: product.photo}} 
-                    className="w-full h-[96px] rounded-[6px]"
+                    className="w-full h-[96px] rounded-[6px] mt-1"
                     resizeMode="cover"
                     onError={(e) => console.log("ERRO DE IMAGEM:", e.nativeEvent.error)}
                 />

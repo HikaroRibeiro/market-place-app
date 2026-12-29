@@ -1,4 +1,4 @@
-import { FlatList } from "react-native"
+import { FlatList, RefreshControl } from "react-native"
 import { AppButton } from "../../shared/components/AppButton"
 import { useUserStore } from "../../shared/store/user-store";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -7,10 +7,17 @@ import { SearchInput } from "./components/SearchInput";
 import { ProductCard } from "./components/ProductCard";
 import { FC } from "react";
 import { useHomeViewModel } from "./useHome.viewModel";
+import { Footer } from "./components/Footer";
+import { colors } from "../../styles/colors";
 
 export const HomeView: FC<ReturnType<typeof useHomeViewModel>> = ({
     products,
-    handleEndReached
+    handleEndReached,
+    isLoading,
+    hasNextPage,
+    handleRefresh,
+    isFetchingNextPage,
+    isRefetching
 }) => {
 
     const {logout} = useUserStore();
@@ -23,6 +30,9 @@ export const HomeView: FC<ReturnType<typeof useHomeViewModel>> = ({
                 keyExtractor={({id}) => `product-list-item-${id}`}
                 numColumns={2}
                 onEndReached={handleEndReached}
+                ListFooterComponent={
+                    <Footer isLoading={hasNextPage && Boolean(isLoading || isFetchingNextPage)} />
+                }
                 columnWrapperStyle={{
                     justifyContent: "space-between",
                 }}
@@ -33,6 +43,11 @@ export const HomeView: FC<ReturnType<typeof useHomeViewModel>> = ({
                     </>
                 )}
                 contentContainerClassName="px-[16px] pb-[120px]"
+                refreshControl={<RefreshControl 
+                    refreshing={isRefetching} 
+                    colors={[colors["purple-base"]]}
+                    tintColor={colors["purple-base"]}
+                    onRefresh={handleRefresh} /> }
             />
                 <AppButton 
                     variant="filled" 
